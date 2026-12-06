@@ -4,13 +4,17 @@ My first complete full-stack app: a mobile store for a gaming hardware shop, bui
 
 > Migrated from my previous GitHub account, asoret717, which I lost access to.
 
+<p align="center">
+  <img src="docs/screenshots/home-mobile.jpg" alt="Home page" width="250">
+</p>
+
 ## What it does
 
-- Shows the shop's products (the `technology` table) and staff (the `employee` table), loaded from the database through a REST API.
-- Full CRUD on both tables in the backend.
-- Auto-playing image slider whose pictures come from the database.
-- Product search by name, including substrings, with suggested searches.
-- Login form with validation and an admin side menu.
+- **Shop pages:** home page with an auto-playing staff slider, product catalogue, product search and contact page, all loaded from the database through a REST API.
+- **Responsive design:** the same pages adapt from phones (360 px) to desktop screens, with a retro arcade style.
+- **Admin area:** create, edit and delete products and employees from the app, with form validation and a confirmation before deleting.
+- **Image upload:** product and employee pictures can be uploaded from the admin form (JPG, PNG or WebP, up to 2 MB), or picked from the existing ones.
+- **Login** form with validation.
 
 **Stack:** Ionic 5 + Angular 12 (frontend), Java Spring Boot with DAOs (backend), MySQL/MariaDB through XAMPP (database).
 
@@ -26,7 +30,7 @@ My first complete full-stack app: a mobile store for a gaming hardware shop, bui
 |---|---|
 | MySQL (XAMPP) | 3306 |
 | Backend (Spring Boot) | 8080 |
-| Frontend (Ionic) | 8200 |
+| Frontend (Ionic) | 8100 (8200 with `--lab`) |
 
 XAMPP's Apache also uses ports 80 and 443, but the app only needs MySQL.
 
@@ -44,7 +48,16 @@ In phpMyAdmin, choose **Import** and upload [`database-scripts/db_gaming.sql`](d
 
 ## Backend
 
-The backend is a Spring Boot app on port 8080. Apart from services, controllers and models, it uses DAOs to keep the SQL operations simple. It exposes a full CRUD for the 2 tables, `employee` and `technology`.
+The backend is a Spring Boot app on port 8080. Apart from services, controllers and models, it uses DAOs to keep the SQL operations simple.
+
+| Endpoint | What it does |
+|---|---|
+| `GET/POST /gaming`, `GET/PUT/DELETE /gaming/{id}` | CRUD for products (`technology` table) |
+| `GET/POST /employee`, `GET/PUT/DELETE /employee/{id}` | CRUD for employees (`employee` table) |
+| `POST /images` | Uploads a picture (multipart field `file`) and returns its path |
+| `GET /images/{name}` | Serves an uploaded picture |
+
+Uploaded pictures are saved in the `uploads/` folder (set with `gaming.uploads-dir` in `application.properties`). The upload checks the real file type from its first bytes, not from its name, so a script renamed to `.png` is rejected; it also limits the size to 2 MB and gives each file a random name.
 
 ![image](https://user-images.githubusercontent.com/81707462/137812434-90412053-4d18-457b-b274-9129a4533849.png)
 
@@ -76,7 +89,7 @@ You can also run it without Eclipse, from the `backend` folder, with the Maven w
 
 ## Frontend
 
-The frontend is an Ionic mobile app on port 8200, with several components and views, plus models and services: a slider and a product table that use the database, a login form, and a search bar.
+The frontend is an Ionic app on port 8100, with several components and views, plus models and services: the slider, the product grid and the search use the database, and the admin area edits it.
 
 ![image](https://user-images.githubusercontent.com/81707462/137815329-d25f741a-990f-4745-9b04-dd5c295a36b0.png)
 
@@ -105,56 +118,69 @@ Tested with Visual Studio Code 1.61.1. Angular 12 needs an older **Node.js (14 o
 
    ![image](https://user-images.githubusercontent.com/81707462/137817214-bb53860e-5408-4d90-9e71-6a9b8146f570.png)
 
-5. Start it in mobile view:
+5. Start it:
 
    ```
-   ionic serve --lab
+   ionic serve
    ```
+
+   It opens on http://localhost:8100. `ionic serve --lab` shows it side by side in iOS and Android view (port 8200).
 
    ![image](https://user-images.githubusercontent.com/81707462/137816430-36286493-969d-447c-b40b-e80446083063.png)
 
-This is the result. If the pictures don't load, the backend is probably not running (the Android view looks best):
-
-![image](https://user-images.githubusercontent.com/81707462/137817892-d799fd7e-55d1-4f44-b536-5132381d6dcb.png)
+If the products or the slider don't load, the backend is probably not running.
 
 ## Features in detail
 
+### Responsive design
+
+Every page works on phones, tablets and desktop screens: the header turns into a compact bar, the product grid changes its number of columns and the slider shows 1 to 4 people depending on the width. The screenshots below are from a phone.
+
 ### Slider
 
-The slider moves on its own, with file names that come from the database.
+The staff slider moves on its own, with names, jobs and pictures that come from the database. If you leave the page and come back, or move it by hand, it keeps sliding.
 
-- If you leave the page and come back, it starts sliding again.
-- If you move it by hand, it keeps sliding automatically afterwards.
+### Products and search
 
-![image](https://user-images.githubusercontent.com/81707462/137817681-8e2294b4-58a4-45b4-ab0d-f8a0b91c5b45.png)
+The catalogue shows every product with its picture and price. The search finds products by name, also when the text is only part of the name; it checks that the search is long enough, tells you when nothing matches and has buttons with suggested searches, like online shops do.
 
-### Search bar
-
-It searches products by name; a match can also be part of the name.
-
-- It checks that the search is long enough.
-- It tells you when nothing matches.
-- It has buttons with suggested searches, like online shops do.
-
-![image](https://user-images.githubusercontent.com/81707462/137818218-30ff8fcc-04bb-4b6f-bcae-9cef5947198c.png)
+<p>
+  <img src="docs/screenshots/search-mobile.jpg" alt="Search results" width="250">
+  <img src="docs/screenshots/products-mobile.jpg" alt="All products" width="250">
+</p>
 
 ### Login
 
-The login checks the username and password combination and shows an alert when it is wrong. Sample user: `admin` / `1234`.
+The login checks the username and password and shows an alert when they are wrong. Sample user: `admin` / `1234`.
 
-![image](https://user-images.githubusercontent.com/81707462/137819678-fe820a01-cb68-49c4-9248-2bd2652ec5af.png)
+<p>
+  <img src="docs/screenshots/login-mobile.jpg" alt="Login" width="250">
+</p>
 
-### Admin menu
+### Admin area
 
-The button at the top opens a side menu on the left, with a logout button. For now it doesn't do much more.
+After logging in, the side menu gives access to the product and employee management. Both lists can be edited from the app: new items, changes and deletions (with a confirmation) go straight to the database through the API.
 
-![image](https://user-images.githubusercontent.com/81707462/137819625-baf22a13-f32e-4104-a941-3869efced670.png)
+The form validates every field (for example, the price must be a number) and shows a preview of the picture. Pictures can be uploaded from the computer or phone, chosen from the existing ones, or linked with a URL.
+
+<p>
+  <img src="docs/screenshots/admin-menu-mobile.jpg" alt="Admin side menu" width="250">
+  <img src="docs/screenshots/admin-products-mobile.jpg" alt="Editing a product" width="250">
+  <img src="docs/screenshots/admin-employees-mobile.jpg" alt="Employee management" width="250">
+</p>
 
 ### Prototype vs final version
 
 I tried to stay close to the prototype, but I couldn't resist a few improvements. The product search was not in the prototype.
 
 ![image](https://user-images.githubusercontent.com/81707462/137820954-ae003301-1d93-4fad-a277-adfbd947189e.png)
+
+## Known limitations
+
+This is a learning project meant to run locally, so some parts are simplified on purpose:
+
+- **The login only lives in the frontend**, and the `/admin` page is not protected by a route guard. The API has no authentication, so anyone who can reach the backend can change the data or upload pictures. A real deployment would need authentication in the backend (for example Spring Security) and a limit on uploads.
+- Uploaded pictures that are replaced or never saved stay in the `uploads/` folder.
 
 ## Resources
 

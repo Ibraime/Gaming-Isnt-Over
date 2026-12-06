@@ -1,8 +1,7 @@
-<ion-grid id="Grid" no-padding>
-  <ion-row>    
-    <ion-col size="4" *ngFor="let b of gaming" style="padding: 0%;">
-      <img id="slide" src="/assets/images/technology/{{b.filename}}">
-      <p id="price">{{b.price}}</p>
-    </ion-col>
-  </ion-row>
-</ion-grid>
+<div class="product-grid">
+  <article class="product" *ngFor="let b of gaming">
+    <img [src]="image(b.filename)" [alt]="b.name" loading="lazy">
+    <h3>{{ b.name }}</h3>
+    <p class="price arcade outlined">{{ b.price }}</p>
+  </article>
+</div>

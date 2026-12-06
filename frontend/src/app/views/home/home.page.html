@@ -1,22 +1,23 @@
 <app-main-menu></app-main-menu>
 
-<ion-content [fullscreen]="true">
-  <div id="containerPortada"> <img src="/assets/images/logo-portada.png" margin="25%" width="75%" height="30%"></div>
-  <div id="container">
-    <p id="left">Ever needed to replace your mouse or
-      keyboard, but gaming shops were closed?
-      Don't worry anymore, were are here with the
-      latest technology with the best prices open
-      during 24 hours, 7 days and 12 months.</p>
-  </div><br>
-  <div id="centerDiv">
-    <p id="arcade">Product &nbsp; Version = Beta</p>
-    <p id="center">Requirements for the app:</p>
-    <p id="arcade">-2gb &nbsp; ram</p>
-    <p id="arcade">-android &nbsp; system</p>
-  </div><br>
-  <p id="besthands">You will be in the best hands:</p>
-  <app-slider></app-slider>
+<ion-content class="page-bg">
+  <main class="page">
+    <img class="hero" src="/assets/images/logo-portada.png" alt="Welcome to Game Isn't Over">
+
+    <section class="panel intro outlined">
+      <p>Ever needed to replace your mouse or keyboard, but the gaming shops were closed?
+        Don't worry anymore: we are here with the latest technology at the best prices,
+        open 24 hours a day, 7 days a week, 12 months a year.</p>
+    </section>
+
+    <section class="panel requirements">
+      <p class="arcade outlined">Product &nbsp; version &nbsp; Beta</p>
+      <p><span class="req-title">Requires:</span>&nbsp; <span class="arcade outlined">Android &nbsp; 2 GB &nbsp; RAM</span></p>
+    </section>
+
+    <h2 class="section-title">You will be in the best hands</h2>
+    <app-slider></app-slider>
+  </main>
 </ion-content>
 
 <app-footer></app-footer>

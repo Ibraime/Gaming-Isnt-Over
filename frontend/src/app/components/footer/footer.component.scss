@@ -1,8 +1,14 @@
-#footer{
-
-    flex: 0 0 50px;
-    margin-top: auto;
-  }
-  #footerBackground{
-    --background: url("/assets/images/footer.png") no-repeat center center / cover;
-  }
+ion-toolbar {
+  --background: var(--gio-dark);
+  --min-height: 44px;
+  --border-width: 0;
+  border-top: 4px solid var(--gio-purple);
+}
+p {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+  text-align: right;
+  color: #fff;
+  font-size: 18px;
+}

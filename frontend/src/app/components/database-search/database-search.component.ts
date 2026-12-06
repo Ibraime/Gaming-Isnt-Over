@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { Technology } from 'src/app/models/technology';
+import { Technology, productImage } from 'src/app/models/technology';
 import { GamingService } from 'src/app/services/gaming.service';
 
 @Component({
@@ -9,32 +8,34 @@ import { GamingService } from 'src/app/services/gaming.service';
   styleUrls: ['./database-search.component.scss'],
 })
 export class DatabaseSearchComponent implements OnInit {
+  /** Productos cuyo nombre contiene el texto buscado (sin distinguir mayusculas) */
+  public results: Array<Technology> = [];
+  /** true cuando ya ha llegado la respuesta del backend (para no mostrar "sin resultados" antes de tiempo) */
+  public loaded = false;
+  /** Ruta de la foto de un producto (fichero de assets o URL) */
+  image = productImage;
 
-  public gaming: Array<Technology> = []; 
-  productNumber:number=0;
+  constructor(private technologyService: GamingService) {}
 
-  constructor( private router: Router, private technologyService: GamingService) {}
+  /** Texto que se busca, guardado por la pagina de tecnologia en el servicio */
+  get searched(): string {
+    return this.technologyService.getSearchedProduct() || '';
+  }
 
   ngOnInit(): void {
     this.loadInfo();
-    this.technologyService.getSearchedProduct()
   }
-  loadInfo(){
-    this.technologyService.getGaming().subscribe((b: Array<Technology>) => {
-      this.gaming = b;
-    })
-  }
-  ionViewWillEnter(){
+
+  ionViewWillEnter(): void {
     this.loadInfo();
   }
-  addProductNumber(){
-    this.productNumber+=1;
-  }
-  productNumberZero(){
-    if(this.productNumber==0){
-      return true;
-    }else{
-      return false;
-    }
+
+  /** Pide los productos al backend y filtra los que coinciden con la busqueda */
+  loadInfo(): void {
+    const term = this.searched.toLowerCase();
+    this.technologyService.getGaming().subscribe((list: Array<Technology>) => {
+      this.results = list.filter((b) => b.name.toLowerCase().includes(term));
+      this.loaded = true;
+    });
   }
 }

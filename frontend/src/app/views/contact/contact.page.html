@@ -1,27 +1,23 @@
 <app-main-menu></app-main-menu>
 
-<ion-content [fullscreen]="true">
-  <div id="container">
-    <br>
-    <p id=title>Phone Number</p>
-    <p id=title2>928-123-456</p>
-  </div>
-    <br>
-  <div id="centerDiv">
-    <p id="center">Open 24/7 to not <br> make you wait</p>  
-  </div><br>
-  <p id=title>Send us your <br> questions</p><br>
-  <div id="centerDiv">
-    <p id=center>Name:</p>
-    <input type="text" ><br><br>
-    <p id=center>Mail:</p>
-    <input type="text"><br><br>
-    <p id=center>Message:</p>
-    <input type="text" style="height: 65px;"><br><br>
-    <ion-button id="arcade" color=" " fill="outline" style="background-color: rgb(60, 62, 148); color:white;"
-    (click)="showAlert()">
-      Send</ion-button><br><br>
-  </div>
+<ion-content class="page-bg">
+  <main class="page narrow">
+    <h1 class="page-title">Contact</h1>
+
+    <section class="panel center">
+      <p class="label">Phone number</p>
+      <p class="phone arcade outlined">928 123 456</p>
+      <p>Open 24/7, so you never have to wait.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Send us your questions</h2>
+      <label>Name <input type="text" name="name" autocomplete="name"></label>
+      <label>Email <input type="email" name="email" autocomplete="email"></label>
+      <label>Message <textarea name="message" rows="4"></textarea></label>
+      <ion-button class="btn-arcade" expand="block" (click)="showAlert()">Send</ion-button>
+    </section>
+  </main>
 </ion-content>
 
 <app-footer></app-footer>

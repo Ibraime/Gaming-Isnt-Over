@@ -24,3 +24,218 @@
 @import "~@ionic/angular/css/text-alignment.css";
 @import "~@ionic/angular/css/text-transformation.css";
 @import "~@ionic/angular/css/flex-utils.css";
+
+/* ============================================================================
+ * Game Isn't Over: estilos comunes (antes repetidos en cada componente)
+ * ========================================================================== */
+
+@font-face {
+  font-family: 'arcade';
+  src: url("/assets/fonts/ARCADECLASSIC.TTF");
+  font-display: swap;
+}
+
+:root {
+  --gio-blue: #4a8af4;
+  --gio-pink: #ff3ce8;
+  --gio-purple: #9b3fb5;
+  --gio-violet: #a14ee6;
+  --gio-dark: #2e2f33;
+  --gio-panel: rgba(28, 26, 36, 0.78);
+  --gio-button: #3c3e94;
+  --gio-button-alt: #3c7894;
+}
+
+.arcade {
+  font-family: 'arcade', 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+
+/* Contorno negro del texto sobre el fondo morado */
+.outlined {
+  text-shadow: 2px 0 0 #000, -2px 0 0 #000, 0 2px 0 #000, 0 -2px 0 #000,
+    1px 1px #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}
+
+/* Fondo de las paginas: la imagen es pequena (382x530), asi que se cubre con un degradado debajo */
+ion-content.page-bg {
+  --background: #1d0f33 url("/assets/images/background1.png") center / cover no-repeat;
+}
+ion-content.page-bg-admin {
+  --background: #1d0f33 url("/assets/images/background2.png") center / cover no-repeat;
+}
+
+/* Contenedor centrado con ancho maximo: en movil ocupa todo, en escritorio no se estira */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 24px) 12px 32px;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.page.narrow {
+  max-width: 480px;
+}
+
+.panel {
+  background: var(--gio-panel);
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.page-title,
+.section-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  text-align: center;
+  color: #fff;
+  margin: 4px 0 12px;
+  text-shadow: 2px 0 0 #000, -2px 0 0 #000, 0 2px 0 #000, 0 -2px 0 #000;
+}
+.page-title { font-size: clamp(24px, 5vw, 34px); }
+.section-title { font-size: clamp(18px, 4vw, 24px); }
+
+ion-button.btn-arcade {
+  --background: var(--gio-button);
+  --background-hover: #4d50b8;
+  --color: #fff;
+  --border-radius: 6px;
+  font-family: 'arcade', 'Courier New', monospace;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: none;
+}
+ion-button.btn-arcade.alt {
+  --background: var(--gio-button-alt);
+  --background-hover: #4a92b4;
+}
+
+ion-button.btn-arcade.danger {
+  --background: #c8374a;
+  --background-hover: #e0485c;
+}
+
+/* Menu lateral del admin con los colores de la cabecera (sin el azul por defecto de Ionic) */
+ion-menu.admin-menu {
+  --background: var(--gio-dark);
+
+  ion-toolbar {
+    --background: var(--gio-dark);
+    --color: #fff;
+    border-bottom: 4px solid var(--gio-purple);
+  }
+
+  ion-list,
+  ion-item {
+    --background: transparent;
+    background: transparent;
+    --color: #fff;
+  }
+
+  ion-item {
+    --border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  ion-icon {
+    color: var(--gio-violet);
+  }
+}
+
+.form-error {
+  display: block;
+  color: #ff8a8a;
+  font-size: 13px;
+  padding: 4px 16px 0;
+}
+
+/* Cabecera comun (main-menu y second-menu) */
+.gio-header ion-toolbar {
+  --background: var(--gio-dark);
+  --min-height: 64px;
+  --border-width: 0;
+  border-bottom: 4px solid var(--gio-purple);
+}
+.gio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.gio-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 0.9;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.gio-logo .game { color: var(--gio-blue); font-size: 30px; }
+.gio-logo .rest { font-size: 18px; }
+.gio-logo .isnt { color: #fff; font-size: 13px; margin-right: 4px; }
+.gio-logo .over { color: var(--gio-pink); }
+.gio-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 4vw, 32px);
+}
+.gio-nav {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #fff;
+  font: bold 15px Arial, Helvetica, sans-serif;
+  padding: 8px 2px;
+  cursor: pointer;
+}
+.gio-nav:hover,
+.gio-nav:focus-visible { border-bottom-color: var(--gio-pink); }
+.gio-avatar {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.gio-avatar img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+/* Tarjetas de producto (tabla de tecnologia y resultados de busqueda) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.product {
+  display: flex;
+  flex-direction: column;
+  background: var(--gio-panel);
+  border: 1px solid #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.product img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 6px;
+  background: #fff;
+}
+.product h3 {
+  margin: 8px 10px 2px;
+  font: bold 14px Arial, Helvetica, sans-serif;
+  color: #fff;
+}
+.product .price {
+  margin: 0 10px 8px;
+  font-size: 20px;
+  color: var(--gio-blue);
+}

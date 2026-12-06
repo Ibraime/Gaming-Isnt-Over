@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { IonicModule, MenuController } from '@ionic/angular';
 
@@ -14,6 +14,7 @@ import { SecondMenuComponent } from 'src/app/components/second-menu/second-menu.
   imports: [
     CommonModule,
     FormsModule,
+    ReactiveFormsModule,
     IonicModule,
     AdminPageRoutingModule
   ],

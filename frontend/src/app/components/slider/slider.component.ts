@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { IonSlides } from '@ionic/angular';
-import { Employee } from 'src/app/models/employee';
+import { Employee, employeeImage } from 'src/app/models/employee';
 import { EmployeeService } from 'src/app/services/employee.service';
 
 @Component({
@@ -12,7 +12,9 @@ import { EmployeeService } from 'src/app/services/employee.service';
 export class SliderComponent implements OnInit {
   @ViewChild(IonSlides) slides: IonSlides
 
-  public employee: Array<Employee> = []; 
+  public employee: Array<Employee> = [];
+  /** Ruta de la foto de un empleado (fichero de assets o URL) */
+  image = employeeImage;
   
   constructor(private employeeService: EmployeeService){}
   ngOnInit(): void {
@@ -21,12 +23,18 @@ export class SliderComponent implements OnInit {
     })
   }
   viewEntered = false;
+  // 2 empleados en movil, 3 en tablet y 4 en escritorio
   slideOptions = {
     initialSlide: 0,
     speed: 400,
     slidesPerView: 2,
+    spaceBetween: 12,
     loop: true,
-    autoplayDisableOnInteraction: false
+    autoplay: { delay: 3000, disableOnInteraction: false },
+    breakpoints: {
+      640: { slidesPerView: 3, spaceBetween: 16 },
+      960: { slidesPerView: 4, spaceBetween: 16 }
+    }
   };
   
   ionViewDidEnter() {

@@ -1,11 +1,12 @@
 <app-main-menu></app-main-menu>
 
-<ion-content [fullscreen]="true" class="has-footer">
-  <div id="container"><br><br>
-  <app-database-search></app-database-search><br>
-  <ion-button id="arcade" color=" " fill="outline" style="background-color: rgb(60, 62, 148); color:white;"
-    (click)="goToDatabasePage()">Return</ion-button>
-</div><br><br>
+<ion-content class="page-bg">
+  <main class="page">
+    <app-database-search></app-database-search>
+    <div class="actions">
+      <ion-button class="btn-arcade" (click)="goToDatabasePage()">Back</ion-button>
+    </div>
+  </main>
 </ion-content>
-<app-footer></app-footer>
 
+<app-footer></app-footer>

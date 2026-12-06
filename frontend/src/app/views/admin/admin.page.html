@@ -1,27 +1,101 @@
-<app-second-menu></app-second-menu>
-
-<ion-content id="portada" [fullscreen]="true">
-  <div id="container">
-    <br><br><br><br><br><br>
-    <p id=title>You entered the private Zone </p>
-  </div><br><br>
-</ion-content>
-
-<ion-menu side="start" menuId="first" contentId="main">
+<ion-menu side="start" menuId="first" contentId="main" class="admin-menu">
   <ion-header>
-    <ion-toolbar color="primary">
-      <ion-title>Admin Menu</ion-title>
+    <ion-toolbar>
+      <ion-title class="arcade">Admin menu</ion-title>
     </ion-toolbar>
   </ion-header>
-  <ion-content style="--background-color: white;">
+  <ion-content>
     <ion-list>
-      <ion-item>Search New Products</ion-item>
-      <ion-item>Made Delivery</ion-item>
-      <ion-item>Cancelled Delivery</ion-item>
-      <ion-item>Settings</ion-item>
+      <ion-item button (click)="open('home')">
+        <ion-icon name="home-outline" slot="start"></ion-icon>Start
+      </ion-item>
+      <ion-item button (click)="open('products')">
+        <ion-icon name="hardware-chip-outline" slot="start"></ion-icon>Products
+      </ion-item>
+      <ion-item button (click)="open('employees')">
+        <ion-icon name="people-outline" slot="start"></ion-icon>Employees
+      </ion-item>
+      <ion-item button (click)="logOut()">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>Log out
+      </ion-item>
     </ion-list>
   </ion-content>
 </ion-menu>
-<ion-router-outlet id="main"></ion-router-outlet>
 
-<app-footer></app-footer>
+<div class="ion-page" id="main">
+  <app-second-menu></app-second-menu>
+  <ion-content class="page-bg-admin">
+    <main class="page">
+
+      <section *ngIf="section === 'home'" class="panel welcome">
+        <h1 class="page-title">You entered the private zone</h1>
+        <p>Use the menu at the top left, or go straight to:</p>
+        <div class="welcome-actions">
+          <ion-button class="btn-arcade" (click)="open('products')">Manage products</ion-button>
+          <ion-button class="btn-arcade alt" (click)="open('employees')">Manage employees</ion-button>
+        </div>
+      </section>
+
+      <section *ngIf="section !== 'home'">
+        <div class="heading">
+          <h1 class="page-title">{{ isProducts ? 'Products' : 'Employees' }}</h1>
+          <ion-button class="btn-arcade" (click)="newItem()" [disabled]="formOpen && editingId === null">New {{ noun }}</ion-button>
+        </div>
+
+        <form *ngIf="formOpen" class="panel edit-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+          <h2 class="section-title">{{ editingId === null ? 'New ' + noun : 'Edit ' + noun }}</h2>
+
+          <label>Name
+            <input type="text" formControlName="name" [attr.maxlength]="isProducts ? 60 : 20">
+          </label>
+          <span class="form-error" *ngIf="submitted && f.name.errors?.required">The name is required.</span>
+
+          <label>{{ isProducts ? 'Price' : 'Job' }}
+            <input type="text" formControlName="detail" [attr.placeholder]="isProducts ? '49.99' : 'Assistant'"
+              [attr.inputmode]="isProducts ? 'decimal' : 'text'">
+          </label>
+          <span class="form-error" *ngIf="submitted && f.detail.errors?.required">This field is required.</span>
+          <span class="form-error" *ngIf="submitted && f.detail.errors?.pattern">Use a number, like 49.99</span>
+          <span class="form-error" *ngIf="submitted && f.detail.errors?.maxlength">Too long.</span>
+
+          <label>Image
+            <input type="text" formControlName="image" list="known-images" placeholder="Photo name or https://...">
+          </label>
+          <datalist id="known-images">
+            <option *ngFor="let n of knownImages" [value]="n"></option>
+          </datalist>
+          <div class="upload-row">
+            <ion-button type="button" size="small" class="btn-arcade alt" [disabled]="uploading" (click)="fileInput.click()">
+              {{ uploading ? 'Uploading...' : 'Upload image' }}
+            </ion-button>
+            <input #fileInput type="file" accept="image/jpeg,image/png,image/webp" hidden (change)="uploadImage(fileInput)">
+            <span class="hint">JPG, PNG or WebP, up to 2 MB. Or pick an existing photo / paste a URL.</span>
+          </div>
+          <span class="form-error" *ngIf="uploadError">{{ uploadError }}</span>
+          <span class="form-error" *ngIf="submitted && f.image.errors?.required">The image is required.</span>
+          <img class="preview" *ngIf="form.value.image" [src]="image(form.value.image)" alt="Preview">
+
+          <div class="form-actions">
+            <ion-button class="btn-arcade" type="submit" [disabled]="saving || uploading">Save</ion-button>
+            <ion-button class="btn-arcade alt" type="button" (click)="cancel()">Cancel</ion-button>
+          </div>
+        </form>
+
+        <div class="product-grid">
+          <article class="product" [class.person]="!isProducts" *ngFor="let it of items">
+            <img [src]="image(it.image)" [alt]="it.name" loading="lazy">
+            <h3>{{ it.name }}</h3>
+            <p class="price arcade outlined">{{ it.detail }}</p>
+            <div class="card-actions">
+              <ion-button size="small" class="btn-arcade alt" (click)="edit(it)">Edit</ion-button>
+              <ion-button size="small" class="btn-arcade danger" (click)="confirmDelete(it)">Delete</ion-button>
+            </div>
+          </article>
+        </div>
+        <p class="panel empty" *ngIf="items.length === 0">There is nothing here yet.</p>
+      </section>
+
+    </main>
+  </ion-content>
+  <app-footer></app-footer>
+</div>

@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { API_URL } from './api';
 import { Technology } from '../models/technology';
 import { Observable, of } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
@@ -19,7 +20,7 @@ const httpOptionsUsingUrlEncoded = {
 export class GamingService {
   idForm:number;
   searchedProduct:string;
-  endpoint: string = "http://localhost:8080/gaming";
+  endpoint: string = API_URL + '/gaming';
   constructor(private httpClient: HttpClient) { }
 
   setIdForm(id:number){this.idForm=id;}
@@ -48,7 +49,8 @@ export class GamingService {
     let bodyEncoded = new URLSearchParams();
     bodyEncoded.append("name", technology.name);
     bodyEncoded.append("price", technology.price);
-    bodyEncoded.append("fileName", technology.fileName);
+    // La entidad Java se llama "filename": con "fileName" Spring no lo enlazaba y la imagen se perdia
+    bodyEncoded.append("filename", technology.filename);
     const body = bodyEncoded.toString();
     console.log("createTechnology")
     console.log(JSON.stringify(technology))
@@ -63,7 +65,8 @@ export class GamingService {
     let bodyEncoded = new URLSearchParams();
     bodyEncoded.append("name", technology.name);
     bodyEncoded.append("price", technology.price);
-    bodyEncoded.append("fileName", technology.fileName);
+    // La entidad Java se llama "filename": con "fileName" Spring no lo enlazaba y la imagen se perdia
+    bodyEncoded.append("filename", technology.filename);
     const body = bodyEncoded.toString();
     console.log("modifyTechnology")
     console.log(JSON.stringify(technology))

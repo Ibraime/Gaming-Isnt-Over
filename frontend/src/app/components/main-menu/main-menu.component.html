@@ -1,8 +1,17 @@
-<ion-header [translucent]="true">
-  <ion-toolbar id="menu">
-    <ion-button id="menubutton1" color="primary" (click)="goToMainPage()">Inicio</ion-button>
-    <button id="menubutton2" (click)="goToDatabasePage()">Technology</button>
-    <button id="menubutton3" (click)="goToContactPage()">Contact</button>
-    <img id=login src="/assets/images/perfil.png" margin="25%" width="20%" height="40%" (click)="goToLoginPage()">
+<ion-header class="gio-header">
+  <ion-toolbar>
+    <nav class="gio-bar">
+      <button class="gio-logo arcade" (click)="goToMainPage()" aria-label="Home">
+        <span class="game">GAME</span>
+        <span class="rest"><span class="isnt">ISNT</span><span class="over">OVER</span></span>
+      </button>
+      <div class="gio-links">
+        <button class="gio-nav" (click)="goToDatabasePage()">Technology</button>
+        <button class="gio-nav" (click)="goToContactPage()">Contact</button>
+        <button class="gio-avatar" (click)="goToLoginPage()" aria-label="Log in">
+          <img src="/assets/images/perfil.png" alt="">
+        </button>
+      </div>
+    </nav>
   </ion-toolbar>
 </ion-header>

@@ -1,13 +1,12 @@
-<p id="title" style="font-weight:bold">Searching products   
-  <code class="java">'{{this.technologyService.getSearchedProduct()}}'</code><br><br></p>
+<h1 class="page-title" *ngIf="searched; else allProducts">Searching <span class="term">'{{ searched }}'</span></h1>
+<ng-template #allProducts><h1 class="page-title">All products</h1></ng-template>
 
-<div *ngFor="let b of gaming">
-  <ion-card *ngIf="b.name.toLowerCase().indexOf(this.technologyService.getSearchedProduct()) != -1"
-    style="position: relative;">
-    <p *ng-repeat="this.addProductNumber()"></p>
-    <img  src="/assets/images/technology/{{b.filename}}" width=240px height=150px />
-    <div style="font-weight:bold" class="card-title">{{b.name}}</div>
-    <div id="title2" style="font-weight:bold" class="card-subtitle">{{b.price}}</div>
-  </ion-card>
-</div><br>
-<p *ngIf="this.productNumberZero()==true" id="text">There wasn't any coincidence</p>
+<div class="product-grid">
+  <article class="product" *ngFor="let b of results">
+    <img [src]="image(b.filename)" [alt]="b.name" loading="lazy">
+    <h3>{{ b.name }}</h3>
+    <p class="price arcade outlined">{{ b.price }}</p>
+  </article>
+</div>
+
+<p class="panel empty" *ngIf="loaded && results.length === 0">There wasn't any match.</p>
